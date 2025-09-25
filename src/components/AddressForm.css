@@ -1,0 +1,373 @@
+/* AddressForm Component Styles */
+.address-form {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #1a1a1a;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.address-form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+
+.address-form-header h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.address-form-header p {
+  font-size: 0.9rem;
+  color: #b0b0b0;
+  margin: 0 0 1rem 0;
+}
+
+.test-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.test-button {
+  padding: 0.5rem 1rem;
+  background-color: #4285f4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.test-button:hover {
+  background-color: #3367d6;
+}
+
+/* Address Line 1 with integrated autocomplete */
+.address-line1-field {
+  position: relative;
+}
+
+.address-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.address-input-container input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.address-input-spinner {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #404040;
+  border-top: 2px solid #4285f4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.address-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 4px;
+}
+
+.address-dropdown-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #404040;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.address-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.address-dropdown-item:hover,
+.address-dropdown-item.selected {
+  background-color: #3d3d3d;
+}
+
+.address-dropdown-item-main {
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.address-dropdown-item-secondary {
+  font-size: 14px;
+  color: #b0b0b0;
+}
+
+/* Form Fields */
+.address-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-row:last-child {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #e0e0e0;
+  margin-bottom: 0.25rem;
+}
+
+.required {
+  color: #ff6b6b;
+  margin-left: 0.25rem;
+}
+
+.form-field input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #404040;
+  border-radius: 8px;
+  background-color: #2d2d2d;
+  color: #ffffff;
+  font-size: 0.875rem;
+  transition: all 0.2s ease-in-out;
+  box-sizing: border-box;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: #4285f4;
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
+  background-color: #333333;
+}
+
+.form-field input::placeholder {
+  color: #888888;
+}
+
+.form-field input:disabled {
+  background-color: #1a1a1a;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+/* Address Details Section */
+.address-form-details {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #2d2d2d;
+  border-radius: 8px;
+  border: 1px solid #404040;
+}
+
+.address-form-details h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #404040;
+  padding-bottom: 0.5rem;
+}
+
+.address-details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #b0b0b0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 0.875rem;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.address-components-debug {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.component-debug {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: #1a1a1a;
+  border-radius: 4px;
+  border-left: 3px solid #4285f4;
+  font-size: 0.75rem;
+}
+
+.component-types {
+  color: #888;
+  font-weight: 500;
+}
+
+.component-name {
+  color: #e0e0e0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .address-form {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .form-row:last-child {
+    grid-template-columns: 1fr;
+  }
+  
+  .address-form-header h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .address-form {
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+  
+  .form-field input {
+    padding: 0.625rem 0.875rem;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Error state */
+.address-form-error {
+  padding: 16px;
+  background-color: #2d1a1a;
+  border: 1px solid #ff6b6b;
+  border-radius: 8px;
+  color: #ff6b6b;
+  margin: 1rem;
+}
+
+.address-form-error p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.address-form-error p:last-child {
+  margin-bottom: 0;
+}
+
+/* Light mode support */
+@media (prefers-color-scheme: light) {
+  .address-form {
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .address-form-header h3 {
+    color: #333333;
+  }
+  
+  .address-form-header p {
+    color: #666666;
+  }
+  
+  .form-field label {
+    color: #333333;
+  }
+  
+  .form-field input {
+    background-color: #ffffff;
+    border-color: #e0e0e0;
+    color: #333333;
+  }
+  
+  .form-field input:focus {
+    background-color: #f8f9fa;
+    border-color: #4285f4;
+  }
+  
+  .form-field input::placeholder {
+    color: #999999;
+  }
+  
+  .address-form-details {
+    background-color: #f8f9fa;
+    border-color: #e0e0e0;
+  }
+  
+  .address-form-details h4 {
+    color: #333333;
+    border-bottom-color: #e0e0e0;
+  }
+  
+  .detail-label {
+    color: #666666;
+  }
+  
+  .detail-value {
+    color: #333333;
+  }
+}
